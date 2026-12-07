@@ -88,7 +88,8 @@ def main() -> None:
     urllib.request.urlopen(req, timeout=30).read()
     time.sleep(2)
     try:  # make the new samples visible to queries at once (the default is up to a few seconds)
-        urllib.request.urlopen(f"{URL}/internal/force_flush", timeout=10).read()
+        # POST: since v1.158.0 VictoriaMetrics refuses GET for state-changing endpoints
+        urllib.request.urlopen(urllib.request.Request(f"{URL}/internal/force_flush", method="POST"), timeout=10).read()
     except urllib.error.URLError:
         pass
 
